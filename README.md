@@ -14,4 +14,4 @@ Open `index.html` in a browser. Products and the basket are saved to that browse
 
 ## Demo limitations
 
-This site has no database or payment processor. The admin prompt uses the demo password `admin`, which is embedded in the frontend and can be discovered or bypassed; it is not real authentication. Product edits and stock status only affect the current browser; orders are not saved or sent to a store. The online-payment choice is a demonstration only and does not charge a customer. Real shared inventory, protected admin access, and online payments require a backend and a payment provider.
+This site has no database or payment processor. The admin prompt uses the demo password `admin`, which is embedded in the frontend and can be discovered or bypassed; it is not real authentication. Product edits, deletions, and stock status only affect the current browser; orders are not saved or sent to a store. The online-payment choice is a demonstration only and does not charge a customer. Real shared inventory, protected admin access, and online payments require a backend and a payment provider.

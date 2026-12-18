@@ -162,9 +162,12 @@ function renderInventory() {
     <div class="inventory-row">
       <span aria-hidden="true">${escapeHTML(product.emoji || '🎁')}</span>
       <span><strong>${escapeHTML(product.name)}</strong><small>${escapeHTML(product.category)} · ${formatPrice(product.price)}</small></span>
-      <button type="button" class="stock-toggle ${product.inStock ? '' : 'out'}" data-stock="${escapeHTML(product.id)}">
-        ${product.inStock ? 'In stock' : 'Out of stock'}
-      </button>
+      <span class="inventory-actions">
+        <button type="button" class="stock-toggle ${product.inStock ? '' : 'out'}" data-stock="${escapeHTML(product.id)}">
+          ${product.inStock ? 'In stock' : 'Out of stock'}
+        </button>
+        <button type="button" class="delete-product" data-delete="${escapeHTML(product.id)}" aria-label="Delete ${escapeHTML(product.name)}">Delete</button>
+      </span>
     </div>
   `).join('');
 }
@@ -306,6 +309,24 @@ elements.productForm.addEventListener('submit', (event) => {
 });
 
 elements.inventory.addEventListener('click', (event) => {
+  const deleteButton = event.target.closest('[data-delete]');
+  if (deleteButton) {
+    const product = state.products.find((item) => item.id === deleteButton.dataset.delete);
+    if (!product || !window.confirm(`Delete "${product.name}" from the shop?`)) return;
+    state.products = state.products.filter((item) => item.id !== product.id);
+    delete state.cart[product.id];
+    if (state.activeCategory !== 'All' && !getCategories().includes(state.activeCategory)) {
+      state.activeCategory = 'All';
+    }
+    persistProducts();
+    persistCart();
+    renderProducts();
+    renderInventory();
+    renderCart();
+    showToast(`${product.name} deleted from the shop.`);
+    return;
+  }
+
   const button = event.target.closest('[data-stock]');
   if (!button) return;
   const product = state.products.find((item) => item.id === button.dataset.stock);
