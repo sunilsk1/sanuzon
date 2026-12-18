@@ -273,9 +273,10 @@ function persistCart() {
   saveToStorage(STORAGE_KEYS.cart, state.cart);
 }
 
-function addSupplementalProducts() {
+function ensureCatalogProducts() {
   const existingIds = new Set(state.products.map((product) => product.id));
-  const missingProducts = supplementalProducts.filter((product) => !existingIds.has(product.id));
+  const missingProducts = [...starterProducts, ...supplementalProducts]
+    .filter((product) => !existingIds.has(product.id));
   if (!missingProducts.length) return;
   state.products.push(...missingProducts);
   persistProducts();
@@ -436,6 +437,6 @@ document.querySelector('#continue-shopping').addEventListener('click', () => {
   document.querySelector('#shop').scrollIntoView({ behavior: 'smooth' });
 });
 
-addSupplementalProducts();
+ensureCatalogProducts();
 renderProducts();
 renderCart();
