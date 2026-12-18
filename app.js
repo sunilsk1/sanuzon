@@ -99,6 +99,7 @@ function renderCategories() {
 function renderProducts() {
   const query = state.query.trim().toLocaleLowerCase();
   const products = state.products.filter((product) => {
+    if (product.inShop === false) return false;
     const matchesCategory = state.activeCategory === 'All' || product.category === state.activeCategory;
     const matchesQuery = !query || `${product.name} ${product.category}`.toLocaleLowerCase().includes(query);
     return matchesCategory && matchesQuery;
@@ -126,15 +127,24 @@ function renderProducts() {
 }
 
 function cartQuantity() {
-  return Object.values(state.cart).reduce((total, quantity) => total + quantity, 0);
+  const availableIds = new Set(state.products
+    .filter((product) => product.inShop !== false && product.inStock)
+    .map((product) => product.id));
+  return Object.entries(state.cart).reduce((total, [id, quantity]) =>
+    total + (availableIds.has(id) ? quantity : 0), 0);
 }
 
 function cartTotal() {
-  return state.products.reduce((total, product) => total + product.price * (state.cart[product.id] || 0), 0);
+  return state.products.reduce((total, product) => {
+    if (product.inShop === false || !product.inStock) return total;
+    return total + product.price * (state.cart[product.id] || 0);
+  }, 0);
 }
 
 function renderCart() {
-  const availableCartItems = state.products.filter((product) => state.cart[product.id] && product.inStock);
+  const availableCartItems = state.products.filter((product) =>
+    state.cart[product.id] && product.inStock && product.inShop !== false
+  );
   const count = availableCartItems.reduce((total, product) => total + state.cart[product.id], 0);
   elements.cartCount.textContent = count;
   elements.cartEmpty.classList.toggle('hidden', count > 0);
@@ -159,14 +169,18 @@ function renderCart() {
 function renderInventory() {
   elements.inventoryCount.textContent = `${state.products.length} products`;
   elements.inventory.innerHTML = state.products.map((product) => `
-    <div class="inventory-row">
+    <div class="inventory-row ${product.inShop === false ? 'removed' : ''}">
       <span aria-hidden="true">${escapeHTML(product.emoji || '🎁')}</span>
       <span><strong>${escapeHTML(product.name)}</strong><small>${escapeHTML(product.category)} · ${formatPrice(product.price)}</small></span>
       <span class="inventory-actions">
         <button type="button" class="stock-toggle ${product.inStock ? '' : 'out'}" data-stock="${escapeHTML(product.id)}">
           ${product.inStock ? 'In stock' : 'Out of stock'}
         </button>
-        <button type="button" class="delete-product" data-delete="${escapeHTML(product.id)}" aria-label="Delete ${escapeHTML(product.name)}">Delete</button>
+        <button type="button" class="${product.inShop === false ? 'restore-product' : 'delete-product'}"
+          data-listing="${escapeHTML(product.id)}"
+          aria-label="${product.inShop === false ? 'Add' : 'Remove'} ${escapeHTML(product.name)} ${product.inShop === false ? 'back to' : 'from'} the shop">
+          ${product.inShop === false ? 'Add' : 'Delete'}
+        </button>
       </span>
     </div>
   `).join('');
@@ -297,6 +311,7 @@ elements.productForm.addEventListener('submit', (event) => {
     price: Math.round(price * 100) / 100,
     emoji: String(formData.get('emoji') || '').trim() || '🎁',
     inStock: true,
+    inShop: true,
     color: ['#f7e9dc', '#edf2df', '#e8eef5', '#f4e9e3'][state.products.length % 4]
   };
   state.products.push(product);
@@ -309,21 +324,18 @@ elements.productForm.addEventListener('submit', (event) => {
 });
 
 elements.inventory.addEventListener('click', (event) => {
-  const deleteButton = event.target.closest('[data-delete]');
-  if (deleteButton) {
-    const product = state.products.find((item) => item.id === deleteButton.dataset.delete);
-    if (!product || !window.confirm(`Delete "${product.name}" from the shop?`)) return;
-    state.products = state.products.filter((item) => item.id !== product.id);
-    delete state.cart[product.id];
-    if (state.activeCategory !== 'All' && !getCategories().includes(state.activeCategory)) {
-      state.activeCategory = 'All';
-    }
+  const listingButton = event.target.closest('[data-listing]');
+  if (listingButton) {
+    const product = state.products.find((item) => item.id === listingButton.dataset.listing);
+    if (!product) return;
+    product.inShop = product.inShop === false;
+    if (!product.inShop) delete state.cart[product.id];
     persistProducts();
     persistCart();
     renderProducts();
     renderInventory();
     renderCart();
-    showToast(`${product.name} deleted from the shop.`);
+    showToast(product.inShop ? `${product.name} is back in the shop!` : `${product.name} removed from the shop.`);
     return;
   }
 

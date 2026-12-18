@@ -145,6 +145,7 @@ h1, h2, h3, p { margin-top: 0; }
 .inventory-heading > span { color: #8d958b; font-size: 10px; }
 .inventory-list { display: grid; gap: 7px; margin-top: 11px; max-height: 180px; overflow: auto; }
 .inventory-row { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 9px; padding: 8px; border-radius: 10px; background: #f8f7f1; }
+.inventory-row.removed strong { color: #92978f; text-decoration: line-through; }
 .inventory-row > span:first-child { font-size: 22px; text-align: center; }
 .inventory-actions { display: flex; align-items: center; gap: 6px; }
 .inventory-row strong, .inventory-row small { display: block; }
@@ -154,6 +155,8 @@ h1, h2, h3, p { margin-top: 0; }
 .stock-toggle.out { color: #9c6847; border-color: #f1dfd0; background: #fff8f1; }
 .delete-product { border: 1px solid #f0dfda; background: #fff; border-radius: 99px; padding: 6px 9px; color: #a54c3a; font-size: 9px; font-weight: 700; white-space: nowrap; }
 .delete-product:hover { color: #fff; border-color: #a54c3a; background: #a54c3a; }
+.restore-product { border: 1px solid #dfe8de; background: #fff; border-radius: 99px; padding: 6px 9px; color: var(--green); font-size: 9px; font-weight: 700; white-space: nowrap; }
+.restore-product:hover { color: #fff; border-color: var(--green); background: var(--green); }
 .demo-note { background: #f6f3e9; color: #858777; font-size: 10px; line-height: 1.5; border-radius: 9px; padding: 10px; margin: 15px 0 0; }
 .checkout-modal { width: min(600px, calc(100% - 32px)); }
 .checkout-modal .modal-heading h2 { font-size: 22px; }
