@@ -131,6 +131,8 @@ h1, h2, h3, p { margin-top: 0; }
 
 .modal { position: fixed; z-index: 7; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 32px)); max-height: min(90vh, 880px); overflow-y: auto; background: #fffdf8; border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
 .modal-intro { color: #858c82; font-size: 12px; line-height: 1.6; margin: 13px 0 20px; }
+.login-error { color: #a64c38; font-size: 11px; margin: 0; }
+.login-error:empty { display: none; }
 .admin-form { display: grid; gap: 14px; }
 .admin-form > label, .form-row > label { min-width: 0; display: grid; gap: 7px; color: #59645a; font-size: 11px; font-weight: 700; }
 .admin-form input:not([type="radio"]), .admin-form select { width: 100%; min-width: 0; height: 42px; padding: 0 11px; border: 1px solid #e8e7df; outline: none; border-radius: 9px; color: var(--ink); background: white; font-size: 12px; }

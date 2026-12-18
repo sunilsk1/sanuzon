@@ -99,6 +99,22 @@
       </div>
     </aside>
 
+    <section class="modal admin-login-modal hidden" id="admin-login-modal" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+      <div class="modal-heading">
+        <div><span class="eyebrow">SHOPKEEPER ACCESS</span><h2 id="admin-login-title">Admin sign in <span aria-hidden="true">🔐</span></h2></div>
+        <button class="close-button" data-close type="button" aria-label="Close admin sign in">×</button>
+      </div>
+      <p class="modal-intro">Enter the shop password to manage products and stock.</p>
+      <form id="admin-login-form" class="admin-form">
+        <label for="admin-password">Password
+          <input id="admin-password" name="password" type="password" required autocomplete="current-password" placeholder="Enter admin password">
+        </label>
+        <p class="login-error" id="admin-login-error" role="status" aria-live="polite"></p>
+        <button class="primary-button full-button" type="submit">Unlock admin <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="demo-note">Demo only: this static-site password is visible in the page code and does not provide real security.</p>
+    </section>
+
     <section class="modal hidden" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
       <div class="modal-heading">
         <div><span class="eyebrow">THE SHOPKEEPER’S CORNER</span><h2 id="admin-title">Shop admin <span aria-hidden="true">✨</span></h2></div>

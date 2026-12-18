@@ -2,6 +2,7 @@ const STORAGE_KEYS = {
   products: 'sanuzon-products-v1',
   cart: 'sanuzon-cart-v1'
 };
+const ADMIN_PASSWORD = 'admin';
 
 const starterProducts = [
   { id: 'toy-blocks', name: 'Rainbow stacking blocks', category: 'Toys', price: 18.5, emoji: '🧱', inStock: true, color: '#f7e9dc' },
@@ -35,6 +36,10 @@ const elements = {
   cartEmpty: document.querySelector('#cart-empty'),
   cartSummary: document.querySelector('#cart-summary'),
   cartSubtotal: document.querySelector('#cart-subtotal'),
+  adminLoginModal: document.querySelector('#admin-login-modal'),
+  adminLoginForm: document.querySelector('#admin-login-form'),
+  adminPassword: document.querySelector('#admin-password'),
+  adminLoginError: document.querySelector('#admin-login-error'),
   adminModal: document.querySelector('#admin-modal'),
   checkoutModal: document.querySelector('#checkout-modal'),
   thankYouModal: document.querySelector('#thank-you-modal'),
@@ -185,7 +190,7 @@ function showModal(modal) {
 
 function closeSurfaces() {
   elements.overlay.classList.add('hidden');
-  [elements.cartPanel, elements.adminModal, elements.checkoutModal, elements.thankYouModal]
+  [elements.cartPanel, elements.adminLoginModal, elements.adminModal, elements.checkoutModal, elements.thankYouModal]
     .forEach((surface) => surface.classList.add('hidden'));
   elements.cartPanel.setAttribute('aria-hidden', 'true');
 }
@@ -231,6 +236,22 @@ elements.search.addEventListener('input', () => {
 
 document.querySelector('#cart-open').addEventListener('click', () => showPanel(elements.cartPanel));
 document.querySelector('#admin-open').addEventListener('click', () => {
+  elements.adminLoginForm.reset();
+  elements.adminLoginError.textContent = '';
+  showModal(elements.adminLoginModal);
+  elements.adminPassword.focus();
+});
+elements.adminLoginForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const password = new FormData(elements.adminLoginForm).get('password');
+  if (password !== ADMIN_PASSWORD) {
+    elements.adminLoginError.textContent = 'That password did not match. Please try again.';
+    elements.adminLoginForm.reset();
+    elements.adminPassword.focus();
+    return;
+  }
+  elements.adminLoginForm.reset();
+  elements.adminLoginError.textContent = '';
   renderInventory();
   renderCategories();
   showModal(elements.adminModal);
