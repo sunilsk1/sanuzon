@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffaf0">
+    <meta name="description" content="Sanuzon is a cheerful little shop for toys, groceries, and pets.">
+    <title>Sanuzon — Little things, big smiles</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Sanuzon home">
+        <span class="brand-mark" aria-hidden="true">s</span>
+        <span>sanuzon<span class="brand-dot">.</span></span>
+      </a>
+      <label class="search-box">
+        <span class="sr-only">Search products</span>
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Find something lovely..." autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </label>
+      <div class="header-actions">
+        <button class="icon-button admin-link" id="admin-open" type="button" aria-label="Open shop admin">
+          <span aria-hidden="true">⚙</span><span class="admin-label">Admin</span>
+        </button>
+        <button class="cart-button" id="cart-open" type="button">
+          <span aria-hidden="true">🛍️</span><span>Basket</span><span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="sparkle">✳</span> YOUR HAPPY LITTLE CORNER</span>
+          <h1>Little things.<br><span>Big smiles.</span></h1>
+          <p>Good stuff for curious kids, their grown-ups, and their furry best friends.</p>
+          <a class="primary-button hero-cta" href="#shop">Come on in <span aria-hidden="true">↘</span></a>
+          <div class="delivery-note"><span aria-hidden="true">🚚</span> At your door in just 2 days</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a gift box, toy, and flowers">
+          <span class="hero-sun"></span>
+          <span class="float float-star">✳</span>
+          <span class="float float-flower">✿</span>
+          <span class="hero-bag">🛍️</span>
+          <span class="hero-ball">⚽</span>
+          <span class="hero-pot">🌷</span>
+          <span class="hero-tag">oh, happy day!</span>
+        </div>
+        <span class="hero-confetti confetti-one">✦</span>
+        <span class="hero-confetti confetti-two">✿</span>
+      </section>
+
+      <section class="shop-section" id="shop">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">A LITTLE BIT OF EVERYTHING</span>
+            <h2>What are we looking for?</h2>
+          </div>
+          <span class="product-total" id="product-total"></span>
+        </div>
+        <nav class="category-nav" id="category-nav" aria-label="Shop categories"></nav>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <div class="empty-state hidden" id="empty-state">
+          <span aria-hidden="true">🔎</span>
+          <h3>No little treasures found</h3>
+          <p>Try another search or choose a different category.</p>
+        </div>
+      </section>
+
+      <section class="promise-strip" aria-label="Our promises">
+        <div><span aria-hidden="true">💛</span><span><strong>Picked with love</strong><small>Little things, thoughtfully chosen</small></span></div>
+        <div><span aria-hidden="true">🚲</span><span><strong>Zooms to your door</strong><small>Delivery in just 2 days</small></span></div>
+        <div><span aria-hidden="true">🌱</span><span><strong>Easy-peasy shopping</strong><small>Pay at delivery or online</small></span></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">s</span><span>sanuzon<span class="brand-dot">.</span></span></a>
+      <span>A happy little shop for the whole family.</span>
+      <span>Made for little smiles <span aria-hidden="true">☺</span></span>
+    </footer>
+
+    <div class="overlay hidden" id="overlay"></div>
+
+    <aside class="side-panel hidden" id="cart-panel" aria-labelledby="cart-title" aria-hidden="true">
+      <div class="panel-heading">
+        <div><span class="eyebrow">YOUR GOODIES</span><h2 id="cart-title">Your basket <span aria-hidden="true">🛍️</span></h2></div>
+        <button class="close-button" data-close type="button" aria-label="Close basket">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty"><span aria-hidden="true">🧺</span><p>Your basket is waiting for something lovely.</p></div>
+      <div class="cart-summary hidden" id="cart-summary">
+        <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+        <p>Delivery is on us! Your order arrives in 2 days.</p>
+        <button class="primary-button full-button" id="checkout-open" type="button">Let’s check out <span aria-hidden="true">→</span></button>
+      </div>
+    </aside>
+
+    <section class="modal hidden" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <div class="modal-heading">
+        <div><span class="eyebrow">THE SHOPKEEPER’S CORNER</span><h2 id="admin-title">Shop admin <span aria-hidden="true">✨</span></h2></div>
+        <button class="close-button" data-close type="button" aria-label="Close admin">×</button>
+      </div>
+      <p class="modal-intro">Add a new find or update what’s on the shelves. Changes stay saved in this browser.</p>
+      <form id="product-form" class="admin-form">
+        <label>Product name<input name="name" required maxlength="70" placeholder="e.g. Rainbow building blocks"></label>
+        <div class="form-row">
+          <label>Category
+            <select name="category" id="category-select"></select>
+          </label>
+          <label>Or create a category<input name="newCategory" maxlength="30" placeholder="e.g. Books"></label>
+        </div>
+        <div class="form-row">
+          <label>Price ($)<input name="price" type="number" required min="0.01" max="99999" step="0.01" placeholder="12.00"></label>
+          <label>Picture emoji<input name="emoji" maxlength="8" placeholder="🎁" aria-label="Product picture emoji"></label>
+        </div>
+        <button class="primary-button full-button" type="submit">Add to the shop <span aria-hidden="true">＋</span></button>
+      </form>
+      <div class="admin-inventory">
+        <div class="inventory-heading"><h3>On the shelves</h3><span id="inventory-count"></span></div>
+        <div class="inventory-list" id="inventory-list"></div>
+      </div>
+      <p class="demo-note">This demo has no database or payment processor. Products and basket are stored in this browser only.</p>
+    </section>
+
+    <section class="modal checkout-modal hidden" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <div class="modal-heading">
+        <div><span class="eyebrow">ALMOST YOURS</span><h2 id="checkout-title">Where should we deliver?</h2></div>
+        <button class="close-button" data-close type="button" aria-label="Close checkout">×</button>
+      </div>
+      <form id="checkout-form" class="admin-form checkout-form">
+        <div class="form-row">
+          <label>Your name<input name="customerName" required autocomplete="name" maxlength="80" placeholder="Name on the parcel"></label>
+          <label>Phone number<input name="phone" type="tel" required autocomplete="tel" maxlength="25" placeholder="For delivery updates"></label>
+        </div>
+        <label>Delivery address<input name="address" required autocomplete="street-address" maxlength="160" placeholder="Street address"></label>
+        <div class="form-row">
+          <label>City<input name="city" required autocomplete="address-level2" maxlength="80" placeholder="Your city"></label>
+          <label>ZIP / postal code<input name="postalCode" required autocomplete="postal-code" maxlength="20" placeholder="Postal code"></label>
+        </div>
+        <fieldset class="payment-options">
+          <legend>How would you like to pay?</legend>
+          <label class="payment-choice"><input type="radio" name="payment" value="delivery" checked><span aria-hidden="true">🚪</span><span><strong>Pay at delivery</strong><small>Give the payment to your delivery pal</small></span></label>
+          <label class="payment-choice"><input type="radio" name="payment" value="online"><span aria-hidden="true">💳</span><span><strong>Pay online</strong><small>Demo only — no real payment will be taken</small></span></label>
+        </fieldset>
+        <div class="checkout-total"><span>Your total</span><strong id="checkout-total">$0.00</strong></div>
+        <button class="primary-button full-button" type="submit">Place my order <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section class="modal thank-you-modal hidden" id="thank-you-modal" role="dialog" aria-modal="true" aria-labelledby="thank-you-title">
+      <button class="close-button thank-close" data-close type="button" aria-label="Close confirmation">×</button>
+      <span class="thank-emoji" aria-hidden="true">🎉</span>
+      <span class="eyebrow">HOORAY, IT’S OFFICIAL!</span>
+      <h2 id="thank-you-title">Thank you<span class="brand-dot">!</span></h2>
+      <p id="thank-you-message">Your order is on its way. We’ll deliver it in 2 days!</p>
+      <div class="order-number" id="order-number"></div>
+      <button class="primary-button" id="continue-shopping" type="button">Keep exploring <span aria-hidden="true">→</span></button>
+    </section>
+    <div class="toast hidden" id="toast" role="status"></div>
+  </body>
+</html>
